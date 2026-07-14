@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Number Medicine — Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ivory: #F4F0E6;
+    --ink: #1A1A18;
+    --earth: #5C4033;
+    --gold: #C4A35A;
+    --stone: #8A8680;
+    --forest: #1F3A2E;
+    --ocean: #0E2433;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244,240,230,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(90,64,51,0.12);
+  }
+  .site-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0.7rem 1rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .site-nav a {
+    flex: 0 0 auto;
+    text-decoration: none;
+    border: 1px solid rgba(90,64,51,0.16);
+    background: rgba(255,255,255,0.6);
+    color: var(--earth);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.48rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .site-nav a:hover, .site-nav a.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #F7F7F2;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+  }
+  .lead { color: var(--earth); max-width: 36rem; margin-bottom: 1.5rem; }
+  .law {
+    border-left: 3px solid var(--gold);
+    background: rgba(196,163,90,0.08);
+    padding: 1rem 1.15rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--earth);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 1px solid rgba(90,64,51,0.12);
+    padding: 1.25rem 1.2rem;
+    box-shadow: 0 10px 28px rgba(26,26,24,0.05);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .card .tag {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+  .card p { font-size: 0.88rem; color: var(--earth); }
+  .poster {
+    margin-top: 2rem;
+  }
+  .poster img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 16px 40px rgba(26,26,24,0.1);
+  }
+  .caption {
+    text-align: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 0.75rem;
+  }
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(90,64,51,0.12);
+    font-size: 0.8rem;
+    color: var(--stone);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Products">
+  <div class="site-nav-inner">
+    <a href="../index.html">Main site</a>
+    <a href="index.html" class="active">Products</a>
+    <a href="meditation_cards.html">Cards</a>
+    <a href="social_carousel.html">Carousel</a>
+    <a href="NEXT_SUGGESTIONS.html">Next</a>
+    <a href="../system/CELESTIAL_MAP.md">Celestial</a>
+    <a href="../system/GEOMETRY_MAP.md">Geometry</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1>PRODUCTS</h1>
+  <p class="lead">
+    Every product carries the same language as the main site:
+    Feel · Form · Move · Sky — mapped eight, then beyond.
+  </p>
+  <div class="law">
+    <strong>1–8</strong> = mapped eight (Sun…Neptune) ·
+    <strong>9</strong> = beyond the eight (Universe · the Unknown) · never a planet.
+  </div>
+
+  <div class="grid">
+    <a class="card" href="meditation_cards.html">
+      <div class="tag">Deck</div>
+      <h2>Meditation cards</h2>
+      <p>Front sky pill + reverse Feel · Form · Move · Sky. Edge teaching cards included.</p>
+    </a>
+    <a class="card" href="social_carousel.html">
+      <div class="tag">Social</div>
+      <h2>Carousel</h2>
+      <p>Title · kinetic map · eight-then-beyond · nine forms · close question.</p>
+    </a>
+    <a class="card" href="wallpaper_specs.md">
+      <div class="tag">Specs</div>
+      <h2>Wallpaper production</h2>
+      <p>Phone/desktop sizes, dual-layer guidance, lock-screen suggestions.</p>
+    </a>
+    <a class="card" href="NEXT_SUGGESTIONS.html">
+      <div class="tag">Roadmap</div>
+      <h2>What to build next</h2>
+      <p>Publish steps, trace-glyph idea, audio, print pilots — still free-first.</p>
+    </a>
+    <a class="card" href="../index.html#products">
+      <div class="tag">Site</div>
+      <h2>Applications list</h2>
+      <p>Full product surface list on the main site Applications tab.</p>
+    </a>
+    <a class="card" href="../index.html#collection">
+      <div class="tag">Gallery</div>
+      <h2>Main gallery cards</h2>
+      <p>Sky-pill UI aligned with this deck — click The Nine on the main site.</p>
+    </a>
+  </div>
+
+  <div class="poster">
+    <img src="poster_system_grid.jpg" alt="Nine framed prints exhibition concept" />
+    <p class="caption">Exhibition concept — nine as wall language</p>
+  </div>
+
+  <footer>
+    Number Medicine · Products hub · Feel · Form · Move · Sky
+  </footer>
+</div>
+</body>
+</html>

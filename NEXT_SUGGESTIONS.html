@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Number Medicine — What to build next</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ivory: #F4F0E6;
+    --ink: #1A1A18;
+    --earth: #5C4033;
+    --gold: #C4A35A;
+    --stone: #8A8680;
+    --forest: #1F3A2E;
+    --ocean: #0E2433;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .site-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(244,240,230,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(90,64,51,0.12);
+  }
+  .site-nav-inner {
+    max-width: 44rem; margin: 0 auto; padding: 0.7rem 1rem;
+    display: flex; gap: 0.5rem; overflow-x: auto;
+  }
+  .site-nav a {
+    flex: 0 0 auto; text-decoration: none;
+    border: 1px solid rgba(90,64,51,0.16);
+    background: rgba(255,255,255,0.6); color: var(--earth);
+    font-size: 0.66rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 0.45rem 0.7rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .site-nav a:hover, .site-nav a.active {
+    background: var(--forest); border-color: var(--forest); color: #F7F7F2;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.4rem 5rem; }
+  h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 400;
+    font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: 0.06em; margin-bottom: 0.6rem;
+  }
+  .lead { color: var(--earth); margin-bottom: 1.25rem; font-size: 1.02rem; }
+  .priority {
+    display: inline-block; font-size: 0.58rem; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 0.2rem 0.45rem; border-radius: 2px; margin-bottom: 0.45rem;
+  }
+  .p-now { background: rgba(45,106,79,0.12); color: #2d6a4f; }
+  .p-soon { background: rgba(196,163,90,0.2); color: #7a6228; }
+  .p-later { background: rgba(14,36,51,0.08); color: var(--ocean); }
+  .card {
+    background: white; border: 1px solid rgba(90,64,51,0.12);
+    padding: 1.25rem 1.3rem; margin-bottom: 0.9rem;
+    box-shadow: 0 8px 24px rgba(26,26,24,0.04);
+  }
+  .card h2 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: 1.25rem; margin-bottom: 0.4rem;
+  }
+  .card p { font-size: 0.92rem; color: var(--earth); }
+  .card ul { margin: 0.55rem 0 0 1.1rem; font-size: 0.88rem; color: var(--ink); opacity: 0.85; }
+  .card li { margin-bottom: 0.25rem; }
+  h3.section {
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--stone); margin: 2rem 0 0.85rem;
+  }
+  .law {
+    margin-top: 2rem; padding: 1.1rem 1.2rem; border-left: 3px solid var(--gold);
+    background: rgba(196,163,90,0.08); font-size: 0.9rem; color: var(--earth);
+  }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Products">
+  <div class="site-nav-inner">
+    <a href="../index.html">Main site</a>
+    <a href="index.html">Products</a>
+    <a href="meditation_cards.html">Cards</a>
+    <a href="social_carousel.html">Carousel</a>
+    <a href="NEXT_SUGGESTIONS.html" class="active">Next</a>
+    <a href="../system/CELESTIAL_MAP.md">Celestial</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1>What to build next</h1>
+  <p class="lead">
+    Main site, cards, carousel, and system docs are aligned:
+    Feel · Form · Move · Sky · mapped eight · then beyond.
+  </p>
+
+  <h3 class="section">Do these first</h3>
+
+  <article class="card">
+    <span class="priority p-now">Now · free</span>
+    <h2>Publish the site</h2>
+    <p>Upload the whole <em>number-medicine</em> folder to Netlify Drop, GitHub Pages, or Cloudflare Pages.</p>
+    <ul>
+      <li>Keep <em>index.html</em> at the root</li>
+      <li>Phone test: main site, cards, carousel, products hub</li>
+      <li>Share one HTTPS link only</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <span class="priority p-now">Now · free</span>
+    <h2>Post the carousel</h2>
+    <p>Capture frames from <em>social_carousel.html</em>.</p>
+    <ul>
+      <li>Full path: title → map → eight-then-beyond → nine forms → close</li>
+      <li>Caption: Feel · Form · Move · Sky + “trace the glyph once”</li>
+      <li>Twin posts: six with nine · four with five · two with seven · one with nine</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <span class="priority p-now">Now · free</span>
+    <h2>Print a home deck</h2>
+    <p>From meditation cards: ivory paper, square cut, clip together.</p>
+    <ul>
+      <li>Front shows sky pill; reverse has four layers</li>
+      <li>Keep edge cards for sky law and pairs</li>
+    </ul>
+  </article>
+
+  <h3 class="section">Strong next builds</h3>
+
+  <article class="card">
+    <span class="priority p-soon">Soon</span>
+    <h2>Celestial night mode</h2>
+    <p>Dark sky map: eight mapped lights, then beyond — Universe · the Unknown — each opening Feel · Form · Move with honesty always visible.</p>
+  </article>
+
+  <article class="card">
+    <span class="priority p-soon">Soon</span>
+    <h2>Trace-the-glyph interactive</h2>
+    <p>Draw forms one–nine; unlock medicine + kinetic text when the stroke is close enough. Browser-only, no backend.</p>
+    <ul>
+      <li>Teaches geometry in the body</li>
+      <li>Still static-hostable</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <span class="priority p-soon">Soon</span>
+    <h2>Phone wallpapers dual set</h2>
+    <p>See <em>wallpaper_specs.md</em> — light/dark, sky pills, daily rotation.</p>
+  </article>
+
+  <article class="card">
+    <span class="priority p-soon">Soon</span>
+    <h2>Audio kinetic songs</h2>
+    <p>Nine short spoken tracks: Feel, Form, Move, Sky — soft voice.</p>
+  </article>
+
+  <article class="card">
+    <span class="priority p-soon">Soon</span>
+    <h2>Printable brand kit</h2>
+    <p>One sheet per form: artwork, glyph, four layers, palette, sky pill.</p>
+  </article>
+
+  <h3 class="section">Later</h3>
+
+  <article class="card">
+    <span class="priority p-later">Later</span>
+    <h2>Physical product pilots</h2>
+    <ul>
+      <li>Letterpress dual-reverse deck</li>
+      <li>Metal glyph set</li>
+      <li>Journal with ring pages + sky margin</li>
+      <li>Tee drops: one form each (9 says Beyond only)</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <span class="priority p-later">Later</span>
+    <h2>Workshop format</h2>
+    <p>“Read the map” session: body gestures one→nine, then silent gallery.</p>
+  </article>
+
+  <div class="law">
+    <strong>Keep the law while you grow.</strong>
+    Forms <strong>1–8</strong> = mapped eight (Sun…Neptune). Form <strong>9</strong> = <em>beyond the eight</em> — Universe · the Unknown (never a planet).
+    Four layers always travel together: Feel · Form · Move · Sky.
+    Six and nine remain the twin geometric circuit. Never only superstition, never only decoration.
+  </div>
+</div>
+</body>
+</html>

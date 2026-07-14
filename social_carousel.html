@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Number Medicine — Social Carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #1A1A18;
+    color: #F4F0E6;
+    padding: 2rem 1rem 4rem;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 0.18em;
+    font-size: 1.35rem;
+    margin-bottom: 0.4rem;
+  }
+  .sub {
+    text-align: center;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8A8680;
+    margin-bottom: 0.85rem;
+    line-height: 1.5;
+  }
+  .nav-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .nav-mini a {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C4A35A;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(196,163,90,0.35);
+  }
+  .track {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    padding: 0.7rem 0.35rem 1.6rem;
+    scroll-snap-type: x mandatory;
+  }
+  .slide {
+    flex: 0 0 320px;
+    width: 320px;
+    height: 400px;
+    scroll-snap-align: center;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    background: #0E2433;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.4);
+  }
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .slide .veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14,36,51,0.94) 0%, rgba(14,36,51,0.28) 48%, transparent 68%);
+  }
+  .slide .copy {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 1.15rem 1.2rem 1.25rem;
+  }
+  .slide .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.2rem;
+  }
+  .slide .n {
+    font-weight: 200;
+    font-size: 2.1rem;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  .slide .glyph svg {
+    width: 1.3rem;
+    height: 2rem;
+    stroke: #C4A35A;
+    fill: none;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .slide .w {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.26em;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #C4A35A;
+    margin: 0.15rem 0 0.35rem;
+  }
+  .slide .kind {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(196,163,90,0.8);
+    margin-bottom: 0.4rem;
+  }
+  .slide .p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: rgba(244,240,230,0.92);
+    margin-bottom: 0.35rem;
+  }
+  .slide .g {
+    font-size: 0.66rem;
+    line-height: 1.35;
+    color: rgba(244,240,230,0.68);
+  }
+  .slide .m {
+    margin-top: 0.35rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #C4A35A;
+  }
+  .slide .sky {
+    margin-top: 0.35rem;
+    font-size: 0.66rem;
+    color: rgba(196,163,90,0.9);
+  }
+
+  .slide.title-slide,
+  .slide.map-slide,
+  .slide.end-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.6rem 1.4rem;
+    background: #0E2433;
+  }
+  .slide.title-slide h2,
+  .slide.map-slide h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.45rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.85rem;
+    line-height: 1.25;
+  }
+  .slide.title-slide p,
+  .slide.map-slide p,
+  .slide.end-slide p {
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    color: #8A8680;
+    line-height: 1.55;
+  }
+  .slide.map-slide .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    color: rgba(244,240,230,0.9);
+    margin-bottom: 0.9rem;
+  }
+  .slide.end-slide .q {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #C4A35A;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+  .twin {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 0.85rem;
+    text-align: left;
+    width: 100%;
+  }
+  .twin div {
+    flex: 1;
+    border-top: 1px solid rgba(196,163,90,0.35);
+    padding-top: 0.5rem;
+  }
+  .twin strong {
+    display: block;
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C4A35A;
+    margin-bottom: 0.25rem;
+  }
+  .twin span {
+    font-size: 0.66rem;
+    color: rgba(244,240,230,0.75);
+    line-height: 1.35;
+  }
+  .label {
+    text-align: center;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: #8A8680;
+    margin-top: 0.7rem;
+    line-height: 1.5;
+  }
+  .export-tip {
+    max-width: 38rem;
+    margin: 1.5rem auto 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(196,163,90,0.25);
+    color: #8A8680;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <h1>NUMBER MEDICINE</h1>
+  <p class="sub">Carousel · Feel · Form · Move · Sky<br/>Mapped eight · then beyond</p>
+  <div class="nav-mini">
+    <a href="../index.html">Main site</a>
+    <a href="index.html">Products</a>
+    <a href="meditation_cards.html">Cards</a>
+    <a href="social_carousel.html">Carousel</a>
+    <a href="NEXT_SUGGESTIONS.html">Next</a>
+    <a href="../system/CELESTIAL_MAP.md">Celestial</a>
+  </div>
+
+  <div class="track" id="track"></div>
+
+  <p class="label">Scroll horizontally · Capture frames for posts · Portrait crop</p>
+  <div class="export-tip">
+    Sets: (A) full path — title, kinetic map, eight-then-beyond, nine forms, close ·
+    (B) single form mini — image / feel / move / sky ·
+    (C) twin posts — six with nine · four with five · two with seven · one with nine ·
+    (D) sky-only — mapped eight grid + beyond slide.
+  </div>
+
+<script>
+const glyphs = {
+  "1": '<svg viewBox="0 0 40 64"><path d="M20 8 V56"/></svg>',
+  "2": '<svg viewBox="0 0 40 64"><path d="M8 18 C8 8, 32 8, 32 20 C32 32, 8 40, 8 52 H32"/></svg>',
+  "3": '<svg viewBox="0 0 40 64"><path d="M10 14 C10 6, 30 6, 30 16 C30 24, 18 28, 18 28 C18 28, 32 30, 32 42 C32 54, 10 56, 10 48"/></svg>',
+  "4": '<svg viewBox="0 0 40 64"><path d="M28 56 V12 L8 40 H34"/></svg>',
+  "5": '<svg viewBox="0 0 40 64"><path d="M30 10 H12 V30 C12 30, 32 28, 32 44 C32 56, 10 58, 10 46"/></svg>',
+  "6": '<svg viewBox="0 0 40 64"><path d="M28 12 C16 12, 10 24, 10 36 C10 50, 20 58, 28 52 C36 46, 36 34, 28 30 C20 26, 12 34, 14 42"/></svg>',
+  "7": '<svg viewBox="0 0 40 64"><path d="M8 12 H32 L14 56"/></svg>',
+  "8": '<svg viewBox="0 0 40 64"><path d="M20 32 C10 32, 10 12, 20 12 C30 12, 30 32, 20 32 C10 32, 10 54, 20 54 C30 54, 30 32, 20 32"/></svg>',
+  "9": '<svg viewBox="0 0 40 64"><path d="M12 52 C24 52, 30 40, 30 28 C30 14, 20 6, 12 12 C4 18, 4 30, 12 34 C20 38, 28 30, 26 22"/></svg>'
+};
+
+const forms = [
+  {
+    n: "1", w: "Love", img: "../artworks/01_LOVE.jpg",
+    kind: "Mapped eight",
+    feel: "One seed holds a forest. Begin here.",
+    geo: "Vertical line · pure initiation",
+    move: "Stand as the line",
+    sky: "☀ Sun · source fire"
+  },
+  {
+    n: "2", w: "Sharing", img: "../artworks/02_SHARING.jpg",
+    kind: "Mapped eight",
+    feel: "What you give multiplies between hands.",
+    geo: "Curve into ground · integration",
+    move: "Open, then ground the gift",
+    sky: "☿ Mercury · messenger"
+  },
+  {
+    n: "3", w: "Desire", img: "../artworks/03_DESIRE.jpg",
+    kind: "Mapped eight",
+    feel: "Not greed — direction. A seed looking for light.",
+    geo: "Open loop · discern & receive",
+    move: "Choose, stay open",
+    sky: "♀ Venus · attraction"
+  },
+  {
+    n: "4", w: "Purpose", img: "../artworks/04_PURPOSE.jpg",
+    kind: "Mapped eight",
+    feel: "The path appears under the feet that move.",
+    geo: "Space–time cross · lunar × solar",
+    move: "Only the next step",
+    sky: "♂ Mars · action"
+  },
+  {
+    n: "5", w: "Self", img: "../artworks/05_SELF.jpg",
+    kind: "Mapped eight",
+    feel: "Rings of weather survived and light received.",
+    geo: "Angle that curves · soft judgment",
+    move: "Keep edge, drop verdict",
+    sky: "🌍 Earth · human ground"
+  },
+  {
+    n: "6", w: "Joy", img: "../artworks/06_JOY.jpg",
+    kind: "Mapped eight",
+    feel: "Sunlight on a field you almost walked past.",
+    geo: "Inward spiral · loosen the coil",
+    move: "Enjoy, then reverse outward",
+    sky: "♃ Jupiter · abundance free"
+  },
+  {
+    n: "7", w: "Balance", img: "../artworks/07_BALANCE.jpg",
+    kind: "Mapped eight",
+    feel: "The lake holds the mountain without becoming it.",
+    geo: "Receive → give → receive",
+    move: "In · out · in",
+    sky: "♄ Saturn · structure"
+  },
+  {
+    n: "8", w: "Home", img: "../artworks/08_HOME.jpg",
+    kind: "Mapped eight",
+    feel: "The place that knows your weight in the chair.",
+    geo: "Double loop · guard what runs",
+    move: "Choose the pattern carefully",
+    sky: "♆ Neptune · depth"
+  },
+  {
+    n: "9", w: "The Universe", img: "../artworks/09_UNIVERSE.jpg",
+    kind: "Beyond the eight",
+    feel: "You are made of the same night.",
+    geo: "Within → ground · completion as gift",
+    move: "Pour inner fullness into life",
+    sky: "✦ Universe · the Unknown"
+  }
+];
+
+const track = document.getElementById('track');
+
+track.innerHTML +=
+  '<div class="slide title-slide">' +
+    '<h2>A FORM<br/>APPEARS</h2>' +
+    '<p>On a clock. A receipt.<br/>A door. A page.</p>' +
+    '<div class="twin">' +
+      '<div><strong>Feel</strong><span>Emotional medicine</span></div>' +
+      '<div><strong>Form</strong><span>Kinetic geometry</span></div>' +
+    '</div>' +
+    '<div class="twin">' +
+      '<div><strong>Move</strong><span>Body instruction</span></div>' +
+      '<div><strong>Sky</strong><span>Eight · then beyond</span></div>' +
+    '</div>' +
+  '</div>';
+
+track.innerHTML +=
+  '<div class="slide map-slide">' +
+    '<h2>READ THE MAP</h2>' +
+    '<p class="quote">Every form is a kinetic song — not only a symbol.</p>' +
+    '<p>From the vertical of one<br/>to the inverted circuit of nine.<br/><br/>Feel · Form · Move · Sky.<br/>Stop only counting.</p>' +
+  '</div>';
+
+track.innerHTML +=
+  '<div class="slide map-slide">' +
+    '<h2>EIGHT · THEN<br/>BEYOND</h2>' +
+    '<p class="quote">Eight official planets.<br/>Form nine is not a planet.</p>' +
+    '<p><strong style="color:#C4A35A;font-weight:500">Mapped eight</strong><br/>Sun · Mercury · Venus · Mars<br/>Earth · Jupiter · Saturn · Neptune<br/><br/><strong style="color:#C4A35A;font-weight:500">Beyond</strong><br/>Universe · the Unknown</p>' +
+  '</div>';
+
+forms.forEach(f => {
+  track.innerHTML +=
+    '<div class="slide">' +
+      '<img src="' + f.img + '" alt="' + f.n + ' ' + f.w + '" />' +
+      '<div class="veil"></div>' +
+      '<div class="copy">' +
+        '<div class="top-row">' +
+          '<div class="n">' + f.n + '</div>' +
+          '<div class="glyph">' + glyphs[f.n] + '</div>' +
+        '</div>' +
+        '<div class="w">' + f.w + '</div>' +
+        '<div class="kind">' + f.kind + '</div>' +
+        '<p class="p">' + f.feel + '</p>' +
+        '<div class="g">' + f.geo + '</div>' +
+        '<div class="m">Move · ' + f.move + '</div>' +
+        '<div class="sky">' + f.sky + '</div>' +
+      '</div>' +
+    '</div>';
+});
+
+track.innerHTML +=
+  '<div class="slide end-slide">' +
+    '<p class="q">Feel · Form · Move · Sky<br/>What does this form ask?</p>' +
+    '<p>NUMBER MEDICINE<br/>Mapped eight · then beyond<br/>Universe · the Unknown</p>' +
+  '</div>';
+</script>
+</body>
+</html>

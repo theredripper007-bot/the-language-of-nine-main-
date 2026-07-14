@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Number Medicine — Meditation Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ivory: #F4F0E6;
+    --ink: #1A1A18;
+    --earth: #5C4033;
+    --gold: #C4A35A;
+    --stone: #8A8680;
+    --forest: #1F3A2E;
+    --ocean: #0E2433;
+    --copper: #B87333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #e5e0d4;
+    color: var(--ink);
+    padding: 3rem 1.5rem 5rem;
+  }
+  header {
+    text-align: center;
+    max-width: 36rem;
+    margin: 0 auto 2rem;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 2.1rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.5rem;
+  }
+  header p {
+    font-size: 0.88rem;
+    color: var(--earth);
+    line-height: 1.55;
+  }
+  header .meta {
+    margin-top: 0.7rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .nav-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+  .nav-mini a {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forest);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(31,58,46,0.25);
+  }
+  .section-note {
+    max-width: 72rem;
+    margin: 2.5rem auto 1rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .deck, .back-row, .edge-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 1.6rem;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+  .card {
+    aspect-ratio: 1;
+    background: var(--ivory);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(26,26,24,0.11);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-face {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #ddd8cc;
+  }
+  .card-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .glyph-badge {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 2.4rem;
+    height: 3.1rem;
+    background: rgba(244,240,230,0.92);
+    border: 1px solid rgba(90,64,51,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .glyph-badge svg {
+    width: 1.2rem;
+    height: 1.9rem;
+    stroke: var(--ink);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sky-pill {
+    position: absolute;
+    left: 0.7rem;
+    bottom: 0.7rem;
+    background: rgba(14,36,51,0.78);
+    color: rgba(244,240,230,0.95);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid rgba(196,163,90,0.35);
+  }
+  .card-footer {
+    padding: 0.7rem 0.85rem 0.8rem;
+    background: var(--ivory);
+    border-top: 1px solid rgba(90,64,51,0.08);
+  }
+  .card-footer .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .card-footer .n {
+    font-weight: 200;
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+  }
+  .card-footer .w {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--earth);
+  }
+  .card-footer .kin {
+    margin-top: 0.3rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--copper);
+  }
+  .card-footer .skyline {
+    margin-top: 0.2rem;
+    font-size: 0.62rem;
+    color: var(--stone);
+    letter-spacing: 0.03em;
+  }
+
+  .card.reverse {
+    background: var(--ocean);
+    color: var(--ivory);
+    justify-content: flex-start;
+    text-align: left;
+    padding: 1.2rem 1.15rem 1.1rem;
+  }
+  .rev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.65rem;
+  }
+  .card.reverse .big {
+    font-weight: 200;
+    font-size: 2.4rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .rev-glyph svg {
+    width: 1.45rem;
+    height: 2.3rem;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card.reverse .word {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.26em;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    color: rgba(244,240,230,0.92);
+  }
+  .card.reverse .kind {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(196,163,90,0.9);
+    margin-bottom: 0.75rem;
+  }
+  .layer-label {
+    font-size: 0.54rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+  .card.reverse .phil {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: rgba(244,240,230,0.9);
+    margin-bottom: 0.55rem;
+  }
+  .card.reverse .geo {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: rgba(244,240,230,0.72);
+    margin-bottom: 0.5rem;
+    border-left: 1px solid rgba(196,163,90,0.4);
+    padding-left: 0.55rem;
+  }
+  .card.reverse .move {
+    font-size: 0.66rem;
+    line-height: 1.35;
+    color: var(--gold);
+    margin-bottom: 0.55rem;
+  }
+
+  .card.edge {
+    aspect-ratio: auto;
+    min-height: 10.5rem;
+    padding: 1.15rem;
+    background: white;
+    border: 1px solid rgba(90,64,51,0.12);
+    box-shadow: 0 8px 24px rgba(26,26,24,0.06);
+  }
+  .card.edge h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 1.08rem;
+    margin-bottom: 0.35rem;
+  }
+  .card.edge .tag {
+    font-size: 0.56rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.45rem;
+  }
+  .card.edge p {
+    font-size: 0.82rem;
+    color: var(--earth);
+    line-height: 1.5;
+  }
+
+  .howto {
+    max-width: 40rem;
+    margin: 2.5rem auto 0;
+    padding: 1.25rem 1.3rem;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(90,64,51,0.12);
+  }
+  .howto h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 1.2rem;
+    margin-bottom: 0.55rem;
+  }
+  .howto ol, .howto ul {
+    margin-left: 1.1rem;
+    font-size: 0.86rem;
+    color: var(--earth);
+    line-height: 1.55;
+  }
+  .howto li { margin-bottom: 0.3rem; }
+  .howto.gold { border-color: rgba(196,163,90,0.4); }
+</style>
+</head>
+<body>
+<header>
+  <h1>MEDITATION CARDS</h1>
+  <p>
+    Four layers on every form: <strong>Feel</strong> · <strong>Form</strong> · <strong>Move</strong> · <strong>Sky</strong>.
+    Forms one–eight are the mapped eight. Form nine is beyond the eight: Universe · the Unknown.
+  </p>
+  <p class="meta">Nine living forms · Never a ninth planet · Soft ivory · Letterpress reverse</p>
+</header>
+
+<div class="nav-mini">
+  <a href="../index.html">Main site</a>
+  <a href="index.html">Products</a>
+  <a href="meditation_cards.html">Cards</a>
+  <a href="social_carousel.html">Carousel</a>
+  <a href="NEXT_SUGGESTIONS.html">Next</a>
+  <a href="../system/GEOMETRY_MAP.md">Geometry</a>
+  <a href="../system/CELESTIAL_MAP.md">Celestial</a>
+</div>
+
+<div class="howto gold" style="margin:0 auto 2rem;">
+  <h2>Eight · then beyond</h2>
+  <ul style="list-style:none;margin-left:0">
+    <li><strong>1–8</strong> · Mapped eight: Sun · Mercury · Venus · Mars · Earth · Jupiter · Saturn · Neptune</li>
+    <li><strong>9</strong> · Beyond the eight: <strong>Universe · the Unknown</strong> (never a planet)</li>
+    <li>Scientific “Planet Nine” is a different, unobserved idea — not this card</li>
+  </ul>
+</div>
+
+<p class="section-note">Front — Image · glyph · sky pill · medicine word</p>
+<div class="deck" id="fronts"></div>
+
+<p class="section-note" style="margin-top:2.75rem">Reverse — Feel · Form · Move · Sky</p>
+<div class="back-row" id="backs"></div>
+
+<p class="section-note" style="margin-top:2.75rem">Companion edge cards</p>
+<div class="edge-row" id="edges"></div>
+
+<div class="howto">
+  <h2>How to use a card</h2>
+  <ol>
+    <li>Draw one card when a form appears — or at morning sit.</li>
+    <li>Front: let the image land. Name the word. Notice mapped or beyond.</li>
+    <li>Reverse: Feel → Form → Move → Sky.</li>
+    <li>Trace the glyph once in the air.</li>
+    <li>Take the smallest matching action. Put the card down.</li>
+  </ol>
+</div>
+
+<script>
+const glyphs = {
+  "1": '<svg viewBox="0 0 40 64"><path d="M20 8 V56"/></svg>',
+  "2": '<svg viewBox="0 0 40 64"><path d="M8 18 C8 8, 32 8, 32 20 C32 32, 8 40, 8 52 H32"/></svg>',
+  "3": '<svg viewBox="0 0 40 64"><path d="M10 14 C10 6, 30 6, 30 16 C30 24, 18 28, 18 28 C18 28, 32 30, 32 42 C32 54, 10 56, 10 48"/></svg>',
+  "4": '<svg viewBox="0 0 40 64"><path d="M28 56 V12 L8 40 H34"/></svg>',
+  "5": '<svg viewBox="0 0 40 64"><path d="M30 10 H12 V30 C12 30, 32 28, 32 44 C32 56, 10 58, 10 46"/></svg>',
+  "6": '<svg viewBox="0 0 40 64"><path d="M28 12 C16 12, 10 24, 10 36 C10 50, 20 58, 28 52 C36 46, 36 34, 28 30 C20 26, 12 34, 14 42"/></svg>',
+  "7": '<svg viewBox="0 0 40 64"><path d="M8 12 H32 L14 56"/></svg>',
+  "8": '<svg viewBox="0 0 40 64"><path d="M20 32 C10 32, 10 12, 20 12 C30 12, 30 32, 20 32 C10 32, 10 54, 20 54 C30 54, 30 32, 20 32"/></svg>',
+  "9": '<svg viewBox="0 0 40 64"><path d="M12 52 C24 52, 30 40, 30 28 C30 14, 20 6, 12 12 C4 18, 4 30, 12 34 C20 38, 28 30, 26 22"/></svg>'
+};
+
+const cards = [
+  {
+    n: "1", w: "LOVE", img: "../artworks/01_LOVE.jpg",
+    kind: "Mapped eight",
+    kin: "Vertical line · initiate",
+    phil: "Love is not earned. It is the ground under every step. Begin here.",
+    geo: "Single vertical. Pure initiation. Source stabilizing into form.",
+    move: "Trace a vertical line. Stand once as the line.",
+    skyName: "Sun", sym: "☀",
+    sky: "Source of the system. Everything depends on this fire — as love is source emotion."
+  },
+  {
+    n: "2", w: "SHARING", img: "../artworks/02_SHARING.jpg",
+    kind: "Mapped eight",
+    kin: "Curve into ground · integrate",
+    phil: "What you give does not leave you. It multiplies between hands.",
+    geo: "Upper curve gathers possibility; motion grounds into reality.",
+    move: "Draw curve-to-ground. Give one small unasked thing.",
+    skyName: "Mercury", sym: "☿",
+    sky: "The messenger. Sharing requires communication and exchange."
+  },
+  {
+    n: "3", w: "DESIRE", img: "../artworks/03_DESIRE.jpg",
+    kind: "Mapped eight",
+    kin: "Open loop · discern",
+    phil: "Desire is a seed looking for light. Not greed — direction.",
+    geo: "Open loop of highs and lows. Act while staying open to depth.",
+    move: "Trace the open three. Name one honest longing.",
+    skyName: "Venus", sym: "♀",
+    sky: "Attraction, beauty, longing — desire as a pull toward what is lovely."
+  },
+  {
+    n: "4", w: "PURPOSE", img: "../artworks/04_PURPOSE.jpg",
+    kind: "Mapped eight",
+    kin: "Space–time cross · inhabit",
+    phil: "Walk. The path appears under the feet that move.",
+    geo: "Lunar angle meets solar line. You live at the intersection.",
+    move: "Draw the cross. Take only the next small step.",
+    skyName: "Mars", sym: "♂",
+    sky: "Action, courage, direction. Purpose requires movement."
+  },
+  {
+    n: "5", w: "SELF", img: "../artworks/05_SELF.jpg",
+    kind: "Mapped eight",
+    kin: "Angle that curves · soften",
+    phil: "You are rings of weather survived and light received.",
+    geo: "Sharp angle of four, then a curve. Change without rigid judgment.",
+    move: "Trace angle-into-curve. Drop one righteous verdict.",
+    skyName: "Earth", sym: "🌍",
+    sky: "Where human life stands. The natural symbol for self."
+  },
+  {
+    n: "6", w: "JOY", img: "../artworks/06_JOY.jpg",
+    kind: "Mapped eight",
+    kin: "Inward spiral · loosen",
+    phil: "Joy is sunlight on a field you almost walked past. Notice — then loosen.",
+    geo: "Spiral outside→in. Flesh circuit: sweet, tight, easy to trap.",
+    move: "Draw the six, then reverse the spiral once outward.",
+    skyName: "Jupiter", sym: "♃",
+    sky: "Expansion and abundance — joy that must stay free, not gripped."
+  },
+  {
+    n: "7", w: "BALANCE", img: "../artworks/07_BALANCE.jpg",
+    kind: "Mapped eight",
+    kin: "Receive · give · receive",
+    phil: "The lake holds the mountain without becoming the mountain.",
+    geo: "Path of connection: receivership, giving drive, receive again.",
+    move: "Trace seven’s three beats. Find the opposite edge of your state.",
+    skyName: "Saturn", sym: "♄",
+    sky: "Limits and structure teach balance — freedom held by responsibility."
+  },
+  {
+    n: "8", w: "HOME", img: "../artworks/08_HOME.jpg",
+    kind: "Mapped eight",
+    kin: "Double loop · guard",
+    phil: "Home knows your weight in the chair. Guard what keeps circulating.",
+    geo: "Continuous loop. What you place inside tends not to stop.",
+    move: "Trace the eight. Name one pattern you will keep — or redesign.",
+    skyName: "Neptune", sym: "♆",
+    sky: "Ocean depth and soul-belonging. Home as the dream that must be guarded."
+  },
+  {
+    n: "9", w: "THE UNIVERSE", img: "../artworks/09_UNIVERSE.jpg",
+    kind: "Beyond the eight",
+    kin: "Within → ground · complete",
+    phil: "You are not small. You are made of the same night.",
+    geo: "Six inverted. Inner fullness presses down into earth as gift.",
+    move: "Trace nine from loop to ground. Offer one completed thing.",
+    skyName: "Universe · the Unknown", sym: "✦",
+    sky: "Beyond the eight. Not a planet. The whole — and what no map finishes."
+  }
+];
+
+const fronts = document.getElementById('fronts');
+const backs = document.getElementById('backs');
+const edges = document.getElementById('edges');
+
+cards.forEach(c => {
+  const pill = c.n === '9' ? 'Beyond' : c.skyName;
+  fronts.innerHTML +=
+    '<div class="card">' +
+      '<div class="card-face">' +
+        '<img src="' + c.img + '" alt="' + c.n + ' ' + c.w + '" />' +
+        '<div class="glyph-badge">' + glyphs[c.n] + '</div>' +
+        '<div class="sky-pill">' + c.sym + ' ' + pill + '</div>' +
+      '</div>' +
+      '<div class="card-footer">' +
+        '<div class="row"><span class="n">' + c.n + '</span><span class="w">' + c.w + '</span></div>' +
+        '<div class="kin">' + c.kin + '</div>' +
+        '<div class="skyline">' + c.kind + ' · ' + c.sym + ' ' + c.skyName + '</div>' +
+      '</div>' +
+    '</div>';
+
+  backs.innerHTML +=
+    '<div class="card reverse">' +
+      '<div class="rev-top">' +
+        '<div class="big">' + c.n + '</div>' +
+        '<div class="rev-glyph">' + glyphs[c.n] + '</div>' +
+      '</div>' +
+      '<div class="word">' + c.w + '</div>' +
+      '<div class="kind">' + c.kind + ' · ' + c.sym + ' ' + c.skyName + '</div>' +
+      '<div class="layer-label">Feel</div>' +
+      '<p class="phil">' + c.phil + '</p>' +
+      '<div class="layer-label">Form</div>' +
+      '<p class="geo">' + c.geo + '</p>' +
+      '<div class="layer-label">Move</div>' +
+      '<div class="move">' + c.move + '</div>' +
+      '<div class="layer-label">Sky</div>' +
+      '<p class="geo" style="margin-bottom:0">' + c.sky + '</p>' +
+    '</div>';
+});
+
+[
+  { tag: "Sky law", title: "Eight · then beyond", body: "Forms 1–8 are the mapped eight. Form 9 is beyond the eight: Universe · the Unknown. Never call nine a planet." },
+  { tag: "Deck law", title: "Only the nine", body: "No empty-mark. No counts beyond nine. Six and nine stay the twin geometric circuit — direction of spiral." },
+  { tag: "Daily draw", title: "Four doors, one form", body: "Morning: Feel. Midday: Form. Evening: Move. Night: Sky. Same card, four entries into integration." },
+  { tag: "Wild cue", title: "When life shows a form", body: "Clock, door, page, receipt — run Feel · Form · Move · Sky from the matching card or from memory." },
+  { tag: "Pairs", title: "Six with nine", body: "Six: joy’s inward coil. Nine: beyond the eight — pour fullness outward. Trap versus gift." },
+  { tag: "Pairs", title: "Four with five", body: "Four builds the cross of time (Mars). Five softens judgment on Earth. Hard change days." },
+  { tag: "Pairs", title: "Two with seven", body: "Mercury grounds generosity; Saturn sequences receive–give–receive. Friendship as geometry." },
+  { tag: "Pairs", title: "One with nine", body: "Sun begins as source love. Beyond the eight returns completion to the ground. Seed and whole." }
+].forEach(e => {
+  edges.innerHTML +=
+    '<div class="card edge">' +
+      '<div class="tag">' + e.tag + '</div>' +
+      '<h3>' + e.title + '</h3>' +
+      '<p>' + e.body + '</p>' +
+    '</div>';
+});
+</script>
+</body>
+</html>
